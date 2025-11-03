@@ -16,6 +16,12 @@
   "include": [],
   "references": [
     {
+      "path": "../../libs/shared/types"
+    },
+    {
+      "path": "../../libs/shared/data-access"
+    },
+    {
       "path": "./tsconfig.app.json"
     }
   ]
