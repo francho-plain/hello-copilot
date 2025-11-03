@@ -55,6 +55,20 @@
 
 ## Version Control
 
-- Write clear, concise commit messages
+- Follow Conventional Commits specification (https://www.conventionalcommits.org/)
+- Commit message format: `<type>: <subject>` followed by body and footer
+- Types: feat, fix, docs, style, refactor, test, chore
+- Write commit messages in English
 - Keep commits atomic and focused
+- Include original user prompts in commit footer when applicable
+- Example format:
+  ```
+  feat: add user authentication
+  
+  - Implement login and logout functionality
+  - Add JWT token validation
+  - Create user session management
+  
+  Prompt: add authentication to the app
+  ```
 - Don't commit generated files or dependencies
