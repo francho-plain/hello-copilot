@@ -1,0 +1,62 @@
+<div class="container">
+  <h1>Todo List - Angular</h1>
+  
+  <form (submit)="addTodo(); $event.preventDefault()" class="form">
+    <input
+      [(ngModel)]="newTodoTitle"
+      type="text"
+      placeholder="What needs to be done?"
+      class="input"
+    />
+    <button type="submit" class="button">Add</button>
+  </form>
+
+  <div class="filters">
+    <button
+      [class.active]="filter === 'all'"
+      (click)="setFilter('all')"
+    >
+      All ({{ todos.length }})
+    </button>
+    <button
+      [class.active]="filter === 'active'"
+      (click)="setFilter('active')"
+    >
+      Active ({{ activeCount }})
+    </button>
+    <button
+      [class.active]="filter === 'completed'"
+      (click)="setFilter('completed')"
+    >
+      Completed ({{ completedCount }})
+    </button>
+  </div>
+
+  <ul class="todo-list">
+    <li *ngFor="let todo of filteredTodos" class="todo-item">
+      <input
+        type="checkbox"
+        [checked]="todo.completed"
+        (change)="toggleTodo(todo.id)"
+        class="checkbox"
+      />
+      <span [class.completed]="todo.completed">
+        {{ todo.title }}
+      </span>
+      <button
+        (click)="deleteTodo(todo.id)"
+        class="delete-button"
+      >
+        ×
+      </button>
+    </li>
+  </ul>
+
+  <button
+    *ngIf="completedCount > 0"
+    (click)="clearCompleted()"
+    class="clear-button"
+  >
+    Clear Completed
+  </button>
+</div>

@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./libs/shared/types"
+    },
+    {
+      "path": "./libs/shared/data-access"
+    },
+    {
+      "path": "./apps/todo-react"
+    },
+    {
+      "path": "./apps/todo-vue"
+    }
+  ]
+}
