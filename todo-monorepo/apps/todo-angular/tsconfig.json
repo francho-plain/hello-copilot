@@ -1,9 +1,23 @@
 {
-  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "target": "es2022",
+    "lib": ["es2022", "dom"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "baseUrl": ".",
+    "paths": {
+      "@todo-monorepo/shared-types": ["../../libs/shared/types/src/index.ts"],
+      "@todo-monorepo/shared-data-access": ["../../libs/shared/data-access/src/index.ts"]
+    },
+    "strict": true,
+    "skipLibCheck": true,
     "noPropertyAccessFromIndexSignature": true,
     "experimentalDecorators": true,
-    "module": "preserve"
+    "importHelpers": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
@@ -13,16 +27,5 @@
     "strictTemplates": true
   },
   "files": [],
-  "include": [],
-  "references": [
-    {
-      "path": "../../libs/shared/types"
-    },
-    {
-      "path": "../../libs/shared/data-access"
-    },
-    {
-      "path": "./tsconfig.app.json"
-    }
-  ]
+  "include": []
 }

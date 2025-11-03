@@ -1,0 +1,63 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Serve React App",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "pnpm nx serve todo-react",
+      "cwd": "${workspaceFolder}/todo-monorepo",
+      "serverReadyAction": {
+        "pattern": "Local:\\s+http://localhost:([0-9]+)",
+        "uriFormat": "http://localhost:%s",
+        "action": "openExternally"
+      }
+    },
+    {
+      "name": "Serve Vue App",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "pnpm nx serve todo-vue --port 4202",
+      "cwd": "${workspaceFolder}/todo-monorepo",
+      "serverReadyAction": {
+        "pattern": "Local:\\s+http://localhost:([0-9]+)",
+        "uriFormat": "http://localhost:%s",
+        "action": "openExternally"
+      }
+    },
+    {
+      "name": "Serve Angular App",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "pnpm nx serve todo-angular --port 4203",
+      "cwd": "${workspaceFolder}/todo-monorepo",
+      "serverReadyAction": {
+        "pattern": "Local:\\s+http://localhost:([0-9]+)",
+        "uriFormat": "http://localhost:%s",
+        "action": "openExternally"
+      }
+    },
+    {
+      "name": "Build Shared Libraries",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "pnpm nx run-many -t build --projects=@todo-monorepo/shared-types,@todo-monorepo/shared-data-access",
+      "cwd": "${workspaceFolder}/todo-monorepo"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Serve All Apps",
+      "configurations": [
+        "Serve React App",
+        "Serve Vue App",
+        "Serve Angular App"
+      ],
+      "presentation": {
+        "hidden": false,
+        "group": "apps",
+        "order": 1
+      }
+    }
+  ]
+}
